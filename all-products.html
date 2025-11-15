@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Products</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <title>HARA-MY PRODUCTS </title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Momo+Signature&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="photos/13.png">
+<style>
+body { background: #f7f4fa; font-family: Arial, sans-serif; margin:0; padding:0; }
+body{ font-family: "Momo Signature", cursive;
+  font-weight: 400;
+  font-style: normal;}
+h2,h3 { color: #6B3F69; }
+
+/* Navbar */
+.navbar-custom {
+  background: #fff;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.navbar-custom .nav-right { display: flex; align-items: center; gap: 15px; }
+.navbar-custom span { font-weight: 600; color: #6B3F69; font-size: 18px; }
+#cartBtn { position: relative; cursor: pointer; }
+#cartCounter { position: absolute; top: -10px; right: -10px; background:#8D5F8C; color:white; border-radius:50%; padding:2px 6px; font-size:12px; }
+.bot2-1 { padding: 6px 12px; border: none; border-radius: 6px; cursor: pointer; }
+.BOTH-1 { background:#8D5F8C; color:#fff; }
+.BOTH-2 { background:#fff; color:#6B3F69; border:1px solid #6B3F69; }
+
+/* فيديو */
+.card-video { width:180px; height:150px; object-fit:cover; border-radius:6px; transition:filter 0.3s ease; }
+.cart-card:hover .card-video, .fav-card:hover .card-video { filter: blur(4px); }
+
+/* كروت السلة */
+.cart-card { display:flex; align-items:center; gap:15px; border:1px solid #eee; border-radius:10px; background:#fff; padding:15px; margin-bottom:20px; box-shadow:0 8px 20px rgba(0,0,0,0.2); max-width:700px; margin-left:auto; margin-right:auto; transition:box-shadow 0.3s; }
+.cart-card:hover { box-shadow:0 12px 30px rgba(0,0,0,0.35); }
+.cart-card .card-body { display:flex; flex-direction:column; justify-content:center; flex:1; text-align:left; }
+
+/* كروت الفيفورت */
+.favorites-wrapper { position: relative; width: 100%; overflow: hidden; }
+.favorites-track { display: flex; transition: transform 0.4s ease; gap: 15px; }
+.fav-card { flex: 0 0 calc((100% - 30px)/3); border:1px solid #eee; border-radius:8px; background:#fff; padding:10px; box-shadow:0 6px 15px rgba(0,0,0,0.15); }
+.fav-card .card-body { text-align:center; }
+.fav-card .card-video { width:100%; height:150px; margin-bottom:10px; }
+
+/* نصوص الكارت */
+.card-title { font-size:20px; font-weight:600; margin-bottom:5px; }
+.card-text { margin-bottom:10px; font-weight:500; }
+
+/* أزرار الكمية والإزالة */
+.controls { display:flex; align-items:center; gap:10px; }
+.qty-btn { border:none; background:#8D5F8C; color:white; padding:0 10px; cursor:pointer; font-size:16px; border-radius:4px; }
+.remove-btn { background:#8D5F8C; border:none; cursor:pointer; font-size:14px; color:white; padding:3px 8px; border-radius:4px; }
+
+/* أيقونة الفيفورت */
+.favorite-icon { font-size:24px; color:#6B3F69; cursor:pointer; transition: transform 0.2s, color 0.2s; }
+.favorite-icon:hover { transform: scale(1.2); color:#8D5F8C; }
+.favorite-icon.active { color:#8D5F8C; transform: scale(1.4); }
+
+/* الأسهم */
+.fav-arrow { position: absolute; top: 50%; transform: translateY(-50%); background:#8D5F8C; border:none; color:white; font-size:20px; padding:5px 10px; cursor:pointer; border-radius:4px; z-index:10; }
+.fav-arrow.left { left: -50px; }
+.fav-arrow.right { right: -50px; }
+
+/* التوتال برايس */
+#cartSummary { text-align:center; font-size:28px; font-weight:700; margin:20px 0; color:#6B3F69; }
+
+/* العناوين */
+h2 { font-size:36px; font-weight:700; text-align:center; margin-bottom:30px; }
+h3 { font-size:30px; font-weight:600; text-align:center; margin-top:40px; margin-bottom:20px; }
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar-custom"     style="background: linear-gradient(to right, 
+                                       rgba(107, 63, 105, 0.5), 
+                                       #ffffff 50%, 
+                                       rgba(107, 63, 105, 0.5));
+            padding: 10px 20px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+  <a href="#"><img src="photos/13.png" alt="logo" style="width:250px;height:70px;"></a>
+  <div class="nav-right" id="authArea"></div>
+</div>
+
+<div class="container my-4">
+  <h2 class="text-center">Products in Your Cart</h2>
+  <div id="cartProductsContainer" class="row justify-content-center"></div>
+  <div id="cartSummary"></div>
+
+  <h3 class="mt-5 text-center">Favorites</h3>
+  <div class="favorites-wrapper">
+    <button class="fav-arrow left">&lt;</button>
+    <div class="favorites-track" id="favoritesContainer"></div>
+    <button class="fav-arrow right">&gt;</button>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let cart = JSON.parse(localStorage.getItem("cart")||"[]");
+  let favorites = JSON.parse(localStorage.getItem("favorites")||"[]");
+  const cartProductsContainer = document.getElementById("cartProductsContainer");
+  const favoritesContainer = document.getElementById("favoritesContainer");
+  const authArea = document.getElementById("authArea");
+  const allProducts=[
+    { title:"Silent Embrace", price:270, video:"photos/20404736-uhd_2160_3840_50fps.mp4"},
+    { title:"Morning Candles", price:170, video:"photos/202510241546.mp4"},
+    { title:"Tranquility Candle", price:400, video:"photos/202510241541.mp4"},
+    { title:"Golden Embrace", price:100, video:"photos/20393316-uhd_2160_3840_50fps.mp4"},
+    { title:"Scented Candles", price:320, video:"photos/5.mp4"},
+    { title:"Citrus Zest Candle", price:220, video:"photos/7233789-hd_1080_1920_25fps.mp4"},
+    { title:"Autumn Embrace", price:150, video:"photos/6.mp4"},
+    { title:"Ocean's Embrace", price:200, video:"photos/7303014-hd_1920_1080_30fps.mp4"},
+    { title:"Amber Embrace", price:120, video:"photos/8.mp4"},
+  ];
+
+  // ---------- Navbar ----------
+  function renderAuthArea(){
+    const loggedIn = localStorage.getItem("loggedIn")==="true";
+    const userData = JSON.parse(localStorage.getItem("user")||"{}");
+    authArea.innerHTML="";
+    if(loggedIn && userData.firstName){
+      const nameSpan=document.createElement("span"); nameSpan.textContent=`Hi, ${userData.firstName}`;
+      const cartDiv=document.createElement("div"); cartDiv.id="cartBtn";
+      cartDiv.innerHTML=`<i class="fa-solid fa-cart-shopping" style="font-size:22px;color:#6B3F69;"></i>
+      <span id="cartCounter">0</span>`;
+      const logoutBtn=document.createElement("button"); logoutBtn.textContent="Log out";
+      logoutBtn.className="bot2-1 BOTH-2";
+      logoutBtn.addEventListener("click",()=>{
+        localStorage.removeItem("loggedIn"); localStorage.removeItem("user");
+        localStorage.removeItem("cart"); localStorage.removeItem("favorites");
+        cart=[]; favorites=[];
+        renderAuthArea(); renderCartProducts(); renderFavorites();
+      });
+      authArea.appendChild(nameSpan); authArea.appendChild(cartDiv); authArea.appendChild(logoutBtn);
+    }else{
+      authArea.innerHTML=`<button id="loginBtn" class="bot2-1 BOTH-1">Log in</button>
+                          <button id="registerBtn" class="bot2-1 BOTH-2">Register</button>`;
+      document.getElementById("loginBtn").addEventListener("click",()=>{ window.location.href="login.html"; });
+      document.getElementById("registerBtn").addEventListener("click",()=>{ window.location.href="register.html"; });
+    }
+    updateCartCounter();
+  }
+  function updateCartCounter(){
+    const cartCounter=document.getElementById("cartCounter");
+    if(cartCounter) cartCounter.textContent=cart.reduce((s,i)=>s+i.qty,0);
+  }
+
+  // ---------- Cart ----------
+  function handleVideoPlay(videos){
+    function handleScroll(){ videos.forEach(video=>{
+      const rect=video.getBoundingClientRect(); const fullyVisible=rect.top>=0 && rect.bottom<=window.innerHeight;
+      if(fullyVisible){ if(video.paused) video.play(); } else{ if(!video.paused) video.pause(); }
+    }); }
+    window.addEventListener('scroll', handleScroll); handleScroll();
+  }
+  function renderCartProducts(){
+    const cartSummary = document.getElementById("cartSummary");
+    cartProductsContainer.innerHTML=""; let totalPrice=0,totalQty=0;
+    if(cart.length===0){ cartProductsContainer.innerHTML="<p class='text-center'>You have not added any products to Buy yet.</p>"; cartSummary.textContent=""; updateCartCounter(); return; }
+    cart.forEach(item=>{
+      const product=allProducts.find(p=>p.title===item.title); if(!product) return;
+      totalPrice+=product.price*item.qty; totalQty+=item.qty;
+      const col=document.createElement("div"); col.className="col-md-6";
+      col.innerHTML=`<div class="cart-card">
+        <video class="card-video" muted loop><source src="${product.video}" type="video/mp4"></video>
+        <div class="card-body">
+          <h5 class="card-title">${product.title}</h5>
+          <p class="card-text">Price: $${product.price}</p>
+          <div class="controls">
+            <button class="qty-btn" data-title="${item.title}" data-delta="-1">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" data-title="${item.title}" data-delta="1">+</button>
+            <button class="remove-btn" data-title="${item.title}">Remove from Cart</button>
+          </div>
+        </div>
+      </div>`; cartProductsContainer.appendChild(col);
+    });
+    cartSummary.textContent=`Total Products: ${totalQty} | Total Price: $${totalPrice}`;
+    handleVideoPlay(document.querySelectorAll('.cart-card .card-video')); updateCartCounter();
+    cartProductsContainer.querySelectorAll('.qty-btn, .remove-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const title=btn.getAttribute('data-title');
+        if(btn.classList.contains('remove-btn')){ cart=cart.filter(i=>i.title!==title); }
+        else{ const delta=Number(btn.getAttribute('data-delta')); const product=cart.find(i=>i.title===title);
+          if(product){ product.qty+=delta; if(product.qty<=0) cart=cart.filter(i=>i.title!==title);} }
+        localStorage.setItem('cart',JSON.stringify(cart)); renderCartProducts();
+      });
+    });
+  }
+
+  // ---------- Favorites Slider ----------
+  let favIndex = 0;
+  function renderFavorites(){
+    favoritesContainer.innerHTML="";
+    if(favorites.length===0){ favoritesContainer.innerHTML="<p class='text-center'>Your favorites list is empty.</p>"; return; }
+    const visibleCount = 3;
+    const total = favorites.length;
+    const start = favIndex;
+    const end = Math.min(favIndex + visibleCount, total);
+    const displayFavorites = favorites.slice(start, end);
+
+    displayFavorites.forEach(title=>{
+      const product=allProducts.find(p=>p.title===title); if(!product) return;
+      const col=document.createElement("div"); col.className="fav-card";
+      col.innerHTML=`<video class="card-video" muted loop><source src="${product.video}" type="video/mp4"></video>
+        <div class="card-body text-center">
+          <h5 class="card-title">${product.title}</h5>
+          <p class="card-text">Price: $${product.price}</p>
+          <i class="fa-solid fa-heart favorite-icon" data-title="${product.title}"></i>
+        </div>`;
+      favoritesContainer.appendChild(col);
+    });
+
+    handleVideoPlay(document.querySelectorAll('.fav-card .card-video'));
+    document.querySelectorAll('.favorite-icon').forEach(icon=>{
+      const title=icon.getAttribute('data-title');
+      if(favorites.includes(title)) icon.classList.add('active');
+      icon.addEventListener('click',()=>{
+        if(favorites.includes(title)) favorites=favorites.filter(f=>f!==title);
+        else favorites.push(title);
+        localStorage.setItem('favorites',JSON.stringify(favorites)); renderFavorites();
+      });
+    });
+
+    document.querySelector('.fav-arrow.left').style.display = (favorites.length>3 && favIndex>0) ? 'block':'none';
+    document.querySelector('.fav-arrow.right').style.display = (favorites.length>3 && favIndex+visibleCount<total) ? 'block':'none';
+  }
+
+  document.querySelector('.fav-arrow.left').addEventListener('click',()=>{
+    favIndex = Math.max(favIndex-3,0);
+    renderFavorites();
+  });
+  document.querySelector('.fav-arrow.right').addEventListener('click',()=>{
+    favIndex = Math.min(favIndex+3,favorites.length-3);
+    renderFavorites();
+  });
+
+  renderAuthArea(); renderCartProducts(); renderFavorites();
+});
+</script>
+
+</body>
+</html>

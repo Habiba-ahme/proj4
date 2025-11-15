@@ -1,0 +1,245 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  /* background-color: #D6BFD4; */
+}
+body{ font-family: "Momo Signature", cursive;
+  font-weight: 400;
+  font-style: normal;}
+
+/* ===== إعدادات الكروت ===== */
+.card {
+  height: 600px !important;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* تكبير الكارت لما أقف عليه */
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(107, 63, 105, 0.5);
+}
+
+/* ===== الفيديو داخل الكارت ===== */
+.card-video {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: filter 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+/* ضباب خفيف على الفيديو لما أقف عليه */
+.card:hover .card-video {
+  filter: blur(2px) brightness(0.9);
+}
+
+/* ===== جسم الكارت ===== */
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  flex: 1 1 auto;
+  padding: 20px;
+  padding-bottom: 50px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* الزر داخل الكارت */
+.card-body .btn {
+  position: relative;
+  margin-top: auto;
+  bottom: 50;
+}
+
+/* ===== مسافات بين الصفوف ===== */
+.row-spacing {
+  margin-bottom: 150px;
+}
+
+/* ===== أزرار BOTH ===== */
+.BOTH-1 {
+  font-size: 20px;
+  width: 100px;
+  background-color: #6B3F69;
+  color: aliceblue;
+  margin: 3px;
+  border: 0;
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.BOTH-1:hover {
+  background-color: white;
+  color: #6B3F69;
+  border: 2px solid #6B3F69;
+}
+
+.BOTH-2 {
+  font-size: 20px;
+  width: 100px;
+  color: #6B3F69;
+  margin: 3px;
+  border: 2px solid #6B3F69;
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.BOTH-2:hover {
+  background-color: #6B3F69;
+  color: aliceblue;
+  border: 0;
+}
+
+/* ===== القائمة المنسدلة فوق الكل ===== */
+.dropdown-menu {
+  z-index: 3000 !important;
+  position: absolute !important;
+  background: -webkit-linear-gradient(top, rgba(107, 63, 105, 0), rgba(141, 95, 140, 1));
+  font-size: 15px;
+}
+
+/* ===== النافبار فوق كل العناصر ===== */
+.navbar {
+  position: relative;
+  z-index: 2000;
+}
+
+/* ===== حاوية الكروت ===== */
+#cardsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#cardsContainer > div {
+  display: block;
+}
+
+.btn5{
+  background-color: #8D5F8C;
+  color: white;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-item.active {
+  background-color: #8D5F8C !important;
+  color: white !important;
+}
+
+/* ====== Responsive Styles ====== */
+
+/* أصغر من 768px (تابلت وفون) */
+@media (max-width: 767px) {
+  /* Navbar */
+  .navbar-brand img {
+    width: 150px;
+    height: 40px;
+  }
+
+  /* شريط البحث والفئة */
+  form.form-inline {
+    flex-direction: column !important;
+    gap: 10px !important;
+    transform: scale(1) !important;
+    width: 100%;
+  }
+
+  #searchInput {
+    width: 100% !important;
+    font-size: 18px !important; /* كبرت شوية */
+  }
+
+  #searchBtn {
+    width: 100% !important;
+    font-size: 16px !important; /* كبرت شوية */
+  }
+
+  /* Cards */
+  #cardsContainer .col-md-4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .card {
+    height: 500px;
+    margin-bottom: 20px;
+  }
+
+  .card-video {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .card-body {
+    height: calc(100% - 250px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .card-body h4 {
+    font-size: 20px; /* كبرت العنوان */
+  }
+
+  .card-body p {
+    font-size: 16px; /* كبرت الوصف والسعر */
+  }
+
+  .btn5 {
+    font-size: 16px;
+    padding: 6px 12px; /* كبرت الزر */
+  }
+
+  .favorite-icon {
+    font-size: 22px; /* كبرت ايقونة القلب */
+  }
+}
+
+/* أصغر من 576px (موبايل صغير جدًا) */
+@media (max-width: 575px) {
+  .navbar {
+    padding: 5px 10px;
+  }
+
+  form.form-inline {
+    transform: scale(0.95) !important;
+  }
+
+  .card-body h4 {
+    font-size: 18px; /* كبرت شوية */
+  }
+
+  .card-body p {
+    font-size: 14px;
+  }
+
+  .btn5 {
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+
+  .favorite-icon {
+    font-size: 20px;
+  }
+
+  #searchInput {
+    font-size: 16px !important;
+  }
+
+  #searchBtn {
+    font-size: 14px !important;
+  }
+}

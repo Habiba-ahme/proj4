@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css">
+  <title>HARA SHOP</title>
+  <link rel="icon" type="image/png" href="photos/13.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Momo+Signature&display=swap" rel="stylesheet">
+</head>
+<body style="background: -webkit-linear-gradient( top, rgba(107, 63, 105, .5), rgba(107, 63, 105, .5),rgba(107, 63, 105, .5), rgba(0, 0, 0, 0), rgba(0, 0, 0, 0), rgba(0, 0, 0, 0), rgba(0, 0, 0, 0), rgba(0, 0, 0, 0), rgba(107, 63, 105, .5), rgba(107, 63, 105, .5),rgba(107, 63, 105, .9));">
+
+  <!-- ======= النافبار الأولى ======= -->
+  <nav class="navbar navbar-expand-sm navbar-dark" 
+       style="background: linear-gradient(to right, rgba(107, 63, 105, 0.5), #ffffff 50%, rgba(107, 63, 105, 0.5));
+              padding: 10px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <a class="navbar-brand" href="#">
+      <img src="photos/13.png" alt="logo" style="width:200px; height:50px" />
+    </a>
+    <div class="ml-auto" id="authArea"></div>
+  </nav>
+
+  <br><br>
+
+  <!-- ======= شريط البحث والفئة ======= -->
+  <nav class="navbar navbar-expand-sm navbar-dark justify-content-center py-3">
+    <form class="form-inline d-flex align-items-center" style="gap: 15px; transform: scale(1.3)">
+      <div class="dropdown mr-3">
+        <button class="btn dropdown-toggle  px-4"
+                type="button"
+                id="categoryDropdown"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+                style="min-width: 150px; height: 30px; background-color: #8D5F8C; padding: 3px; font-size: 15px; color: white;">
+          Category
+        </button>
+        <div class="dropdown-menu" aria-labelledby="categoryDropdown">
+          <a class="dropdown-item category-option" href="#">Show ALL</a>
+          <a class="dropdown-item category-option" href="#">Candle</a>
+          <a class="dropdown-item category-option" href="#">Embrace</a>
+        </div>
+      </div>
+      <input id="searchInput" class="form-control mr-2" type="text" placeholder="Search" style="width: 500px; height: 30px; font-size: 18px" />
+      <button id="searchBtn" class="btn px-4" type="submit" style="font-size: 10px; width: 150px; height: 30px; background-color: #8D5F8C; color: aliceblue; font-size: 15px; padding: 3px;">Search</button>
+    </form>
+  </nav>
+
+  <!-- ======= الكروت ======= -->
+  <div class="container my-5">
+    <div id="cardsContainer" class="row">
+
+      <!-- كارت -->
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <video class="card-video" muted loop autoplay>
+            <source src="photos/20404736-uhd_2160_3840_50fps.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body text-center">
+            <h4 class="card-title">Silent Embrace</h4>
+            <p class="card-text">A calming candle that enhances your quiet moments.</p>
+            <p class="card-text">price: $270</p>
+            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+              <a href="#" class="btn btn5">Add to Buy</a>
+              <i class="fa-regular fa-heart favorite-icon" style="font-size: 22px; cursor: pointer; color: #6b3f69;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت -->
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <video class="card-video" muted loop autoplay>
+            <source src="photos/202510241546.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body text-center">
+            <h4 class="card-title">Morning Candles</h4>
+            <p class="card-text">Start your day with fresh and uplifting scents.</p>
+            <p class="card-text">price: $170</p>
+            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+              <a href="#" class="btn btn5">Add to Buy</a>
+              <i class="fa-regular fa-heart favorite-icon" style="font-size: 22px; cursor: pointer; color: #6b3f69;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت -->
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <video class="card-video" muted loop autoplay>
+            <source src="photos/202510241541.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body text-center">
+            <h4 class="card-title">Tranquility Candle</h4>
+            <p class="card-text">Promotes relaxation and serenity in any room.</p>
+            <p class="card-text">price: $400</p>
+            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+              <a href="#" class="btn btn5">Add to Buy</a>
+              <i class="fa-regular fa-heart favorite-icon" style="font-size: 22px; cursor: pointer; color: #6b3f69;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت -->
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <video class="card-video" muted loop autoplay>
+            <source src="photos/20393316-uhd_2160_3840_50fps.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body text-center">
+            <h4 class="card-title">Golden Embrace</h4>
+            <p class="card-text">Warm and luxurious scent to brighten your day.</p>
+            <p class="card-text">price: $100</p>
+            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+              <a href="#" class="btn btn5">Add to Buy</a>
+              <i class="fa-regular fa-heart favorite-icon" style="font-size: 22px; cursor: pointer; color: #6b3f69;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت -->
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <video class="card-video" muted loop autoplay>
+            <source src="photos/5.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body text-center">
+            <h4 class="card-title">Scented Candles</h4>
+            <p class="card-text">Perfectly crafted aromas for a cozy atmosphere.</p>
+            <p class="card-text">price: $320</p>
+            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+              <a href="#" class="btn btn5">Add to Buy</a>
+              <i class="fa-regular fa-heart favorite-icon" style="font-size: 22px; cursor: pointer; color: #6b3f69;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت -->
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <video class="card-video" muted loop autoplay>
+            <source src="photos/7233789-hd_1080_1920_25fps.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body text-center">
+            <h4 class="card-title">Citrus Zest Candle</h4>
+            <p class="card-text">Energizing citrus fragrance for a fresh feeling.</p>
+            <p class="card-text">price: $220</p>
+            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+              <a href="#" class="btn btn5">Add to Buy</a>
+              <i class="fa-regular fa-heart favorite-icon" style="font-size: 22px; cursor: pointer; color: #6b3f69;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت -->
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <video class="card-video" muted loop autoplay>
+            <source src="photos/6.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body text-center">
+            <h4 class="card-title">Autumn Embrace</h4>
+            <p class="card-text">Seasonal scents that remind you of autumn leaves.</p>
+            <p class="card-text">price: $150</p>
+            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+              <a href="#" class="btn btn5">Add to Buy</a>
+              <i class="fa-regular fa-heart favorite-icon" style="font-size: 22px; cursor: pointer; color: #6b3f69;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت -->
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <video class="card-video" muted loop autoplay>
+            <source src="photos/7303014-hd_1920_1080_30fps.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body text-center">
+            <h4 class="card-title">Ocean's Embrace</h4>
+            <p class="card-text">Refresh your space with ocean-inspired fragrance.</p>
+            <p class="card-text">price: $200</p>
+            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+              <a href="#" class="btn btn5">Add to Buy</a>
+              <i class="fa-regular fa-heart favorite-icon" style="font-size: 22px; cursor: pointer; color: #6b3f69;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت -->
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <video class="card-video" muted loop autoplay>
+            <source src="photos/8.mp4" type="video/mp4" />
+          </video>
+          <div class="card-body text-center">
+            <h4 class="card-title">Amber Embrace</h4>
+            <p class="card-text">Rich amber aroma for warmth and comfort.</p>
+            <p class="card-text">price: $120</p>
+            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+              <a href="#" class="btn btn5">Add to Buy</a>
+              <i class="fa-regular fa-heart favorite-icon" style="font-size: 22px; cursor: pointer; color: #6b3f69;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginBtn = document.getElementById("loginBtn");
+      const registerBtn = document.getElementById("registerBtn");
+
+      if (loginBtn) {
+        loginBtn.addEventListener("click", () => {
+          window.location.href = "login.html";
+        });
+      }
+
+      if (registerBtn) {
+        registerBtn.addEventListener("click", () => {
+          window.location.href = "register.html";
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
